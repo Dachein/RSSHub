@@ -1,36 +1,31 @@
-name = "rsshub"
+# Frontier production deployment overlay.
+# Canonical domain: https://rsshub.okfrontier.com
+name = "rsshub-worker"
 main = "dist-worker/worker.mjs"
 compatibility_date = "2025-06-17"
 compatibility_flags = ["nodejs_compat"]
 
-# Serve static assets from lib/assets
+routes = [{ pattern = "rsshub.okfrontier.com", custom_domain = true }]
+
 assets = { directory = "lib/assets" }
 
 [build]
 command = "pnpm run worker-build"
 
-# Workers Paid plan is recommended for better performance
-# Free plan has 10ms CPU time limit per request
-# Paid plan has 30s CPU time limit per request
-
 [observability]
 enabled = true
 
-# Browser Rendering API for puppeteer support
-# Requires Workers Paid plan
 [browser]
 binding = "BROWSER"
 
-# KV namespace for caching (auto-provisioned on first deploy)
 [[kv_namespaces]]
 binding = "CACHE"
+id = "aea80e5e236c4c2da54d4b55c0a22daf"
+preview_id = "5c1cf3373767415d96358e70ab58f124"
 
 [vars]
-# Environment variables can be set here or via wrangler secret
-# DEBUG_INFO = "false"
-
-# For production, use wrangler secret put <KEY> to set sensitive values
-# Example secrets:
+# Sensitive values must be configured with `wrangler secret put <KEY>`.
+# Expected secret names include:
+# - TWITTER_AUTH_TOKEN
 # - ACCESS_KEY
 # - GITHUB_ACCESS_TOKEN
-# - etc.
